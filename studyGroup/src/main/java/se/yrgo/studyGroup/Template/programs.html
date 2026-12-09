@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<head>
+    <style>
+        .navbar {margin: auto;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            width: 50%;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a th:href="@{/home.html}">Home</a>
+    <a th:href="@{/all-students.html}">All Students</a>
+    <a th:href="@{programs.html}">Programs</a>
+</nav>
+
+</body>
+</html>

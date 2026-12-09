@@ -1,9 +1,14 @@
 package se.yrgo.studyGroup.Domain;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
+@Setter
+@Getter
 @Entity
 public class Program {
 
@@ -12,7 +17,7 @@ public class Program {
     private Long id;
     private String programName;
     @OneToMany(mappedBy = "program")
-    List<Student> studentList;
+    List<Student> studentList = new ArrayList<>();
 
 
     public Program(String programName) {
@@ -23,27 +28,4 @@ public class Program {
 
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getProgramName() {
-        return programName;
-    }
-
-    public void setProgramName(String programName) {
-        this.programName = programName;
-    }
-
-    public List<Student> getStudentList() {
-        return studentList;
-    }
-
-    public void setStudentList(List<Student> studentList) {
-        this.studentList = studentList;
-    }
 }

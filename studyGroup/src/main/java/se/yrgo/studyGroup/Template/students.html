@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<head>
+    <style>
+        .navbar {margin: auto;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            width: 50%;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a th:href="@{/home.html}">Home</a>
+    <a th:href="@{/all-students.html}">All Students</a>
+    <a th:href="@{/programs.html}">Programs</a>
+</nav>
+
+<h1>Students</h1>
+
+<h2>Add student</h2>
+<form th:action="@{/students}" method="post">
+    <label>Name <input type="text" name="name" required></label>
+    <label>Gender
+        <select name="gender" required>
+            <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+        </select>
+    </label>
+    <button type="submit">Add student</button>
+</form>
+
+<h2>All students (<span th:text="${#lists.size(students)}">0</span>)</h2>
+<table>
+    <thead>
+    <tr><th>Name</th><th>Gender</th><th>Program</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="s : ${students}">
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.gender}"></td>
+        <td th:text="${s.program?.programName} ?: '-'"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(students)}">
+        <td colspan="3">No students found.</td>
+    </tr>
+    </tbody>
+
+
+</table>
+</body>
+</html>
