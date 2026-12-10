@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<head>
+    <style>
+        body {
+            background-image:
+                    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.5)),
+                    url('/DSC00043.JPG');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            font-family: 'Pricedown', Impact, sans-serif;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 4px 4px 2px #000000;
+
+        }
+        .navbar {margin: auto;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            width: 50%;
+        }
+        nav a,
+        nav a:visited {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 5rem;
+        }
+
+    </style>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a th:href="@{/home}">Home</a>
+    <a th:href="@{/students}">Students</a>
+    <a th:href="@{/programs}">Programs</a>
+</nav>
+
+<tr th:each="s : ${students}">
+    <td th:text="${s.name}"></td>
+    <td th:text="${s.gender}"></td>
+    <td th:text="${s.program?.programName} ?: '-'"></td>
+</tr>
+<tr th:if="${#lists.isEmpty(students)}">
+    <td colspan="3">No students found.</td>
+</tr>
+
+</body>
+</html>
