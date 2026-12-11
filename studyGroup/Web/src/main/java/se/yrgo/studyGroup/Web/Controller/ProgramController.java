@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import main.java.se.yrgo.studyGroup.Dto.ProgramDto;
-import main.java.se.yrgo.studyGroup.Service.ProgramService;
+import se.yrgo.studyGroup.Dto.ProgramDto;
+import se.yrgo.studyGroup.Service.ProgramService;
 
 import java.util.List;
 
