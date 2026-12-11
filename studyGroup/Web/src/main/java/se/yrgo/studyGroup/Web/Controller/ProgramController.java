@@ -1,14 +1,11 @@
-package Controller;
+package se.yrgo.studyGroup.Web.Controller;
 
-import org.springframework.http.ResponseEntity;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import se.yrgo.studyGroup.Dto.ProgramDto;
-import se.yrgo.studyGroup.Service.ProgramService;
+import org.springframework.web.bind.annotation.*;
+import se.yrgo.studyGroup.Web.View.NewProgramRequest;
+import se.yrgo.studyGroup.Web.client.Student_ProgramApiClient;
 
 import java.util.List;
 
@@ -16,30 +13,21 @@ import java.util.List;
 @RequestMapping("/programs")
 public class ProgramController {
 
-    ProgramService programService;
+    private final Student_ProgramApiClient api;
 
-    public ProgramController(ProgramService programService) {
-        this.programService = programService;
-    }
-
-
-    @PostMapping
-    public String createProgram(@RequestBody() ProgramDto name) {
-        programService.createProgram(name);
-        return "redirect:programs";
+    public ProgramController(Student_ProgramApiClient api) {
+        this.api = api;
     }
 
     @GetMapping("")
-    public String showPrograms(Model model){
-        model.addAttribute("programs",programService.getListOfPrograms());
+    public String showPrograms(Model model) {
+        model.addAttribute("programs", api.getPrograms());
         return "programs";
     }
 
-
-
-    @RequestMapping("program-and-students")
-    public ResponseEntity<List<Object[]>> getListOfProgramsAndTheirStudents(){
-        return ResponseEntity.ok(programService.getListOfProgramsAndTheirStudents());
+    @PostMapping("")
+    public String createProgram(@RequestParam String programName) {
+        api.createProgram(new NewProgramRequest(programName));
+        return "redirect:/programs";
     }
-
 }

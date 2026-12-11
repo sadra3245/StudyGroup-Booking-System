@@ -1,4 +1,6 @@
-package View;
+package se.yrgo.studyGroup.Web.View;
 
-public record ProgramView(NewProgramRequest newProgramRequest) {
+import java.util.List;
+
+public record ProgramView(Long id, String programName, List<StudentView> studentList) {
 }

@@ -40,7 +40,7 @@ public class ProgramController {
 
 
 
-    @RequestMapping("program-and-students")
+    @RequestMapping("programs")
     public ResponseEntity<List<Object[]>> getListOfProgramsAndTheirStudents(){
         return ResponseEntity.ok(programService.getListOfProgramsAndTheirStudents());
     }

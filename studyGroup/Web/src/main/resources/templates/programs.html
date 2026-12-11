@@ -41,10 +41,9 @@
     <a th:href="@{/programs}">Programs</a>
 </nav>
 
-<tr th:each="s : ${students}">
-    <td th:text="${s.name}"></td>
-    <td th:text="${s.gender}"></td>
-    <td th:text="${s.program?.programName} ?: '-'"></td>
+<tr th:each="p : ${programs}">
+    <td th:text="${p.name}"></td>
+    <td th:text="${p.studentList}"></td>
 </tr>
 <tr th:if="${#lists.isEmpty(students)}">
     <td colspan="3">No students found.</td>

@@ -1,7 +1,9 @@
-package client;
+package se.yrgo.studyGroup.Web.client;
 
-import View.NewStudentRequest;
-import View.StudentView;
+import se.yrgo.studyGroup.Web.View.NewProgramRequest;
+import se.yrgo.studyGroup.Web.View.NewStudentRequest;
+import se.yrgo.studyGroup.Web.View.ProgramView;
+import se.yrgo.studyGroup.Web.View.StudentView;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
@@ -20,7 +22,7 @@ public class Student_ProgramApiClient {
         this.restClient = RestClient.create(baseUrl);
     }
 
-    public List<StudentView> getall() {
+    public List<StudentView> call() {
         return restClient.get().uri("/students").retrieve().body(new ParameterizedTypeReference<List<StudentView>>() {
         });
 
@@ -28,9 +30,23 @@ public class Student_ProgramApiClient {
 
     public void create(NewStudentRequest request){
 
-        restClient.post().uri("/studens").contentType(MediaType.APPLICATION_JSON).body(request).retrieve().toBodilessEntity();
+        restClient.post().uri("/students").contentType(MediaType.APPLICATION_JSON).body(request).retrieve().toBodilessEntity();
     }
 
 
+
+    public List<ProgramView> getPrograms() {
+        return restClient.get().uri("/program")
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<ProgramView>>() {});
+    }
+
+    public void createProgram(NewProgramRequest request) {
+        restClient.post().uri("/program")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(request)
+                .retrieve()
+                .toBodilessEntity();
+    }
 
 }
