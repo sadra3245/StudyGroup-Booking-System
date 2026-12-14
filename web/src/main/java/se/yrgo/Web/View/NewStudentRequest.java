@@ -1,4 +1,4 @@
-package se.yrgo.studyGroup.Web.View;
+package se.yrgo.web.View;
 
 public record NewStudentRequest(String name,String gender) {
 }

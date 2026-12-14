@@ -1,4 +1,4 @@
-package se.yrgo.studyGroup.Domain;
+package se.yrgo.student.Domain;
 
 public enum Gender {
     Female ("FEMALE"),

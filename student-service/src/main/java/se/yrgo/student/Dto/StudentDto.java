@@ -1,7 +1,7 @@
-package se.yrgo.studyGroup.Dto;
+package se.yrgo.student.Dto;
 
-import se.yrgo.studyGroup.Domain.Gender;
-import se.yrgo.studyGroup.Domain.Program;
+import se.yrgo.student.Domain.Gender;
+import se.yrgo.student.Domain.Program;
 
 public record StudentDto(String name, Gender gender){
 }

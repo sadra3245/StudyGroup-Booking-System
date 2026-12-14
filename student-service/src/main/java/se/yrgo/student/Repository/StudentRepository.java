@@ -1,8 +1,8 @@
-package se.yrgo.studyGroup.Repository;
+package se.yrgo.student.Repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import se.yrgo.studyGroup.Domain.Student;
+import se.yrgo.student.Domain.Student;
 
 import java.util.List;
 

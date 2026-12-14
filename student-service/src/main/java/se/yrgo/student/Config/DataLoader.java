@@ -1,13 +1,13 @@
-package se.yrgo.studyGroup.Config;
+package se.yrgo.student.Config;
 
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-import se.yrgo.studyGroup.Domain.Gender;
-import se.yrgo.studyGroup.Dto.ProgramDto;
-import  se.yrgo.studyGroup.Dto.StudentDto;
-import se.yrgo.studyGroup.Service.ProgramService;
-import se.yrgo.studyGroup.Service.StudentService;
+import se.yrgo.student.Domain.Gender;
+import se.yrgo.student.Dto.ProgramDto;
+import  se.yrgo.student.Dto.StudentDto;
+import se.yrgo.student.Service.ProgramService;
+import se.yrgo.student.Service.StudentService;
 
 @Component
 public class DataLoader implements CommandLineRunner {

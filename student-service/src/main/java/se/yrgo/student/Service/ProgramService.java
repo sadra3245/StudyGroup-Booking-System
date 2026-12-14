@@ -1,17 +1,17 @@
-package se.yrgo.studyGroup.Service;
+package se.yrgo.student.Service;
 
 import jakarta.transaction.TransactionScoped;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
-import se.yrgo.studyGroup.Dto.StudentDto;
+import se.yrgo.student.Dto.StudentDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
-import se.yrgo.studyGroup.Domain.Program;
-import se.yrgo.studyGroup.Dto.ProgramDto;
-import se.yrgo.studyGroup.Repository.ProgramRepository;
+import se.yrgo.student.Domain.Program;
+import se.yrgo.student.Dto.ProgramDto;
+import se.yrgo.student.Repository.ProgramRepository;
 
 import java.util.List;
 

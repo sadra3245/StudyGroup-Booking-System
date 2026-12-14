@@ -1,0 +1,22 @@
+# Maven-byggfiler
+target/
+
+# IntelliJ
+.idea/
+*.iml
+/shelf/
+/workspace.xml
+/httpRequests/
+/queries/
+/dataSources/
+/dataSources.local.xml
+
+# H2-databasfiler (skapas dar tjansten startas)
+Database*
+booking-db*
+*.mv.db
+*.trace.db
+
+# Loggar och OS-filer
+*.log
+.DS_Store

@@ -1,4 +1,4 @@
-package se.yrgo.studyGroup.Web.Controller;
+package se.yrgo.web.Controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

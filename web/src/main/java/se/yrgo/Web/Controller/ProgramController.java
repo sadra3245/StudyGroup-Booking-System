@@ -1,11 +1,11 @@
-package se.yrgo.studyGroup.Web.Controller;
+package se.yrgo.web.Controller;
 
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import se.yrgo.studyGroup.Web.View.NewProgramRequest;
-import se.yrgo.studyGroup.Web.client.Student_ProgramApiClient;
+import se.yrgo.web.View.NewProgramRequest;
+import se.yrgo.web.client.Student_ProgramApiClient;
 
 import java.util.List;
 

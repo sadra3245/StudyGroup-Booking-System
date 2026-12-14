@@ -1,6 +1,6 @@
-package se.yrgo.studyGroup.Dto;
+package se.yrgo.student.Dto;
 
-import se.yrgo.studyGroup.Domain.Student;
+import se.yrgo.student.Domain.Student;
 
 import java.util.List;
 

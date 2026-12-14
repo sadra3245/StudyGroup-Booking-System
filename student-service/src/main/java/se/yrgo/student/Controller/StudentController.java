@@ -1,16 +1,16 @@
-package se.yrgo.studyGroup.Controller;
+package se.yrgo.student.Controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import se.yrgo.studyGroup.Domain.Gender;
-import se.yrgo.studyGroup.Domain.Student;
-import se.yrgo.studyGroup.Dto.StudentDto;
-import se.yrgo.studyGroup.Repository.ProgramRepository;
-import se.yrgo.studyGroup.Repository.StudentRepository;
-import se.yrgo.studyGroup.Service.StudentService;
+import se.yrgo.student.Domain.Gender;
+import se.yrgo.student.Domain.Student;
+import se.yrgo.student.Dto.StudentDto;
+import se.yrgo.student.Repository.ProgramRepository;
+import se.yrgo.student.Repository.StudentRepository;
+import se.yrgo.student.Service.StudentService;
 
 import java.util.List;
 import java.util.Objects;
@@ -34,12 +34,17 @@ public class StudentController {
     @GetMapping("")
     public ResponseEntity<List<Student>> getListOfStudents() {
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.getListOfStudents().getBody());
+        return ResponseEntity.ok(studentService.getListOfStudents().getBody());
     }
 
     @GetMapping("/students-and-programs")
     public ResponseEntity<List<Object[]>> getListOfStudentsAndTheirProgram() {
         return ResponseEntity.ok(studentService.getListOfStudentsAndTheirProgram().getBody());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Student> getStudent(@PathVariable Long id) {
+        return ResponseEntity.ok(studentService.getStudent(id));
     }
 
 

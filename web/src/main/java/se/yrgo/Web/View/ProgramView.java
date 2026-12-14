@@ -1,4 +1,4 @@
-package se.yrgo.studyGroup.Web.View;
+package se.yrgo.web.View;
 
 import java.util.List;
 

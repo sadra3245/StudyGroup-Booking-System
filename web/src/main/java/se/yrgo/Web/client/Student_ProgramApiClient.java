@@ -1,9 +1,9 @@
-package se.yrgo.studyGroup.Web.client;
+package se.yrgo.web.client;
 
-import se.yrgo.studyGroup.Web.View.NewProgramRequest;
-import se.yrgo.studyGroup.Web.View.NewStudentRequest;
-import se.yrgo.studyGroup.Web.View.ProgramView;
-import se.yrgo.studyGroup.Web.View.StudentView;
+import se.yrgo.web.View.NewProgramRequest;
+import se.yrgo.web.View.NewStudentRequest;
+import se.yrgo.web.View.ProgramView;
+import se.yrgo.web.View.StudentView;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;

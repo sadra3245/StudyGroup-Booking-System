@@ -1,9 +1,9 @@
-package se.yrgo.studyGroup.Web.Controller;
+package se.yrgo.web.Controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
-import se.yrgo.studyGroup.Web.View.NewStudentRequest;
-import se.yrgo.studyGroup.Web.client.Student_ProgramApiClient;
+import se.yrgo.web.View.NewStudentRequest;
+import se.yrgo.web.client.Student_ProgramApiClient;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;

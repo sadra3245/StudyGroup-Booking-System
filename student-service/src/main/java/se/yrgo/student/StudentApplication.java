@@ -1,13 +1,13 @@
-package se.yrgo.studyGroup;
+package se.yrgo.student;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class StudyGroupApplication {
+public class StudentApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(StudyGroupApplication.class, args);
+		SpringApplication.run(StudentApplication.class, args);
 	}
 
 }

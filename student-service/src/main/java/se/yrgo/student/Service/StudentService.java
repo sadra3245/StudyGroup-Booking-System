@@ -1,4 +1,4 @@
-package se.yrgo.studyGroup.Service;
+package se.yrgo.student.Service;
 
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
@@ -6,10 +6,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
-import se.yrgo.studyGroup.Domain.Student;
-import se.yrgo.studyGroup.Dto.StudentDto;
-import se.yrgo.studyGroup.Repository.ProgramRepository;
-import se.yrgo.studyGroup.Repository.StudentRepository;
+import se.yrgo.student.Domain.Student;
+import se.yrgo.student.Dto.StudentDto;
+import se.yrgo.student.Repository.ProgramRepository;
+import se.yrgo.student.Repository.StudentRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 @Service
@@ -23,6 +25,11 @@ public class StudentService {
     public StudentService(StudentRepository studentRepository, ProgramRepository programRepository) {
         this.studentRepository = studentRepository;
         this.programRepository = programRepository;
+    }
+
+    public Student getStudent(Long id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student " + id + " finns inte"));
     }
 
 
