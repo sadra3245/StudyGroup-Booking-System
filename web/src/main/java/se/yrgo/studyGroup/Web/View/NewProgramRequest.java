@@ -1,4 +1,4 @@
 package se.yrgo.studyGroup.Web.View;
 
-public record NewProgramRequest(String Program) {
+public record NewProgramRequest(String program) {
 }
