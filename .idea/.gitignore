@@ -1,10 +1,21 @@
-# Default ignored files
+# Maven-byggfiler
+target/
+
+# IntelliJ
+.idea/
+*.iml
 /shelf/
 /workspace.xml
-# Editor-based HTTP Client requests
 /httpRequests/
-# Ignored default folder with query files
 /queries/
-# Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+
+# H2-databasfiler (skapas där tjänsten startas)
+Database*
+*.mv.db
+*.trace.db
+
+# Loggar och OS-filer
+*.log
+.DS_Store
