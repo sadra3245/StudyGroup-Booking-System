@@ -42,7 +42,7 @@
 </nav>
 
 <tr th:each="p : ${programs}">
-    <td th:text="${p.name}"></td>
+    <td th:text="${p.programName}"></td>
     <td th:text="${p.studentList}"></td>
 </tr>
 <tr th:if="${#lists.isEmpty(students)}">

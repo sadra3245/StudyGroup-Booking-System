@@ -36,13 +36,13 @@ public class Student_ProgramApiClient {
 
 
     public List<ProgramView> getPrograms() {
-        return restClient.get().uri("/program")
+        return restClient.get().uri("/programs")
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<ProgramView>>() {});
     }
 
     public void createProgram(NewProgramRequest request) {
-        restClient.post().uri("/program")
+        restClient.post().uri("/programs")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(request)
                 .retrieve()
