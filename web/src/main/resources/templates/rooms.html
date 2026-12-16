@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rooms</title>
+    <style>
+        body {
+            background-image:
+                    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.5)),
+                    url('/DSC00043.JPG');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+            min-height: 100vh;
+            color: #fff;
+            font-family: system-ui, sans-serif;
+        }
+        nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 1.5rem 1rem; }
+        nav a, nav a:visited { color: #fff; font-family: 'Pricedown', Impact, sans-serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; text-transform: uppercase; }
+        nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
+        main { max-width: 52rem; margin: 1rem auto 3rem; padding: 1.5rem; background: rgba(15, 23, 42, .88); border: 1px solid #64748b; border-radius: .75rem; }
+        h1 { margin-top: 0; font-weight: 800; }
+        form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-bottom: 1.5rem; }
+        label { display: grid; gap: .25rem; font-weight: 600; }
+        input, select, button { font: inherit; padding: .5rem .65rem; border: 1px solid #94a3b8; border-radius: .3rem; }
+        input { width: 9rem; }
+        button { background: #e2e8f0; color: #0f172a; font-weight: 600; cursor: pointer; }
+        button:hover { background: #fff; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { padding: .6rem; border-bottom: 1px solid #64748b; text-align: left; }
+        th { background: #28374e; }
+        @media (max-width: 58rem) { main { margin-inline: 1rem; } }
+    </style>
+</head>
+<body>
+<nav>
+    <a th:href="@{/home}">Home</a>
+    <a th:href="@{/students}">Students</a>
+    <a th:href="@{/programs}">Programs</a>
+    <a th:href="@{/rooms}" aria-current="page">Rooms</a>
+</nav>
+<main>
+<h1>Rooms</h1>
+<p th:if="${roomError}" th:text="${roomError}"></p>
+<div th:unless="${roomError}">
+    <form method="get" th:action="@{/rooms}">
+        <label>Minimum capacity
+            <input type="number" name="minCapacity" min="1" th:value="${minCapacity}">
+        </label>
+        <label>Equipment
+            <select name="equipmentId">
+                <option value="">All equipment</option>
+                <option th:each="item : ${equipmentOptions}" th:value="${item.id}"
+                        th:text="${item.name}" th:selected="${item.id == equipmentId}"></option>
+            </select>
+        </label>
+        <button type="submit">Search</button>
+    </form>
+    <p th:if="${#lists.isEmpty(rooms)}">No rooms match your search.</p>
+    <table th:unless="${#lists.isEmpty(rooms)}">
+        <thead><tr><th>Room</th><th>Building</th><th>Seats</th><th>Equipment</th></tr></thead>
+        <tbody>
+        <tr th:each="room : ${rooms}">
+            <td th:text="${room.name}"></td>
+            <td th:text="${room.building.name}"></td>
+            <td th:text="${room.capacity}"></td>
+            <td><span th:each="item, stat : ${room.equipment}" th:text="${item.name + (stat.last ? '' : ', ')}"></span></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</main>
+</body>
+</html>
