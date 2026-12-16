@@ -23,7 +23,7 @@ public class StudentPageController {
 
     @GetMapping()
     public String showStudents(Model model) {
-        model.addAttribute("students", students.call());
+        model.addAttribute("students", students.callStu());
         model.addAttribute("genders", List.of("Male", "Female", "NonBinary", "Unspecified"));
         return "students";
     }

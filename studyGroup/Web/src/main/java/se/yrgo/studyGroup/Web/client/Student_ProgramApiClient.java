@@ -22,18 +22,26 @@ public class Student_ProgramApiClient {
         this.restClient = RestClient.create(baseUrl);
     }
 
-    public List<StudentView> call() {
-        return restClient.get().uri("/students").retrieve().body(new ParameterizedTypeReference<List<StudentView>>() {
+    public List<StudentView> callStu() {
+        return restClient.get().uri("/students")
+                .retrieve().body(new ParameterizedTypeReference<List<StudentView>>() {
         });
 
     }
+
+
 
     public void create(NewStudentRequest request){
 
         restClient.post().uri("/students").contentType(MediaType.APPLICATION_JSON).body(request).retrieve().toBodilessEntity();
     }
 
+    public List<ProgramView> callPro() {
+        return restClient.get().uri("/programs")
+                .retrieve().body(new ParameterizedTypeReference<List<ProgramView>>() {
+        });
 
+    }
 
     public List<ProgramView> getPrograms() {
         return restClient.get().uri("/program")

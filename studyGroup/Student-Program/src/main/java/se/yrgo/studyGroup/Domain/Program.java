@@ -1,5 +1,6 @@
 package se.yrgo.studyGroup.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,7 +17,8 @@ public class Program {
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
     private String programName;
-    @OneToMany(mappedBy = "program")
+    @OneToMany(mappedBy = "programName")
+    @JsonIgnore
     List<Student> studentList = new ArrayList<>();
 
 

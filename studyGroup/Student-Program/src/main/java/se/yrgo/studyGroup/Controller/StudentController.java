@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import se.yrgo.studyGroup.Domain.Gender;
 import se.yrgo.studyGroup.Domain.Student;
 import se.yrgo.studyGroup.Dto.StudentDto;
+import se.yrgo.studyGroup.Dto.StudentResponseDto;
 import se.yrgo.studyGroup.Repository.ProgramRepository;
 import se.yrgo.studyGroup.Repository.StudentRepository;
 import se.yrgo.studyGroup.Service.StudentService;
@@ -32,16 +33,10 @@ public class StudentController {
     }
 
     @GetMapping("")
-    public ResponseEntity<List<Student>> getListOfStudents() {
+    public ResponseEntity<List<StudentResponseDto>> getListOfStudents() {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(studentService.getListOfStudents().getBody());
     }
-
-    @GetMapping("/students-and-programs")
-    public ResponseEntity<List<Object[]>> getListOfStudentsAndTheirProgram() {
-        return ResponseEntity.ok(studentService.getListOfStudentsAndTheirProgram().getBody());
-    }
-
 
 
 

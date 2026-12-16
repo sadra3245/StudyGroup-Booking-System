@@ -84,6 +84,18 @@
             align-items: center;
         }
 
+        tbody{
+            max-width: 820px;
+            margin: 2rem auto;
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            color: #f8fafc;
+            border-spacing: 0 10px;
+        }
+
     </style>
     <meta charset="UTF-8">
     <title>Students</title>
@@ -111,6 +123,14 @@
 </div>
 
 <div class="student-list">
+    
+<div class="assign">
+    <form th:action="@{programs}" method="get" class="assign_button">
+    <label>Assign to Class?</label>
+    <button type="submit">Go To Programs</button>
+    </form>
+</div>
+
 
 <h2>All students (<span th:text="${#lists.size(students)}">0</span>)</h2>
 <table>

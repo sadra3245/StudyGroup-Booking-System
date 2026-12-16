@@ -8,6 +8,6 @@ import java.util.List;
 
 public interface StudentRepository extends JpaRepository<Student, Long> {
 
-    @Query("SELECT s.name,s.program from Student as s left join Program as p")
+    @Query("SELECT s.name,s.programName from Student as s left join Program as p")
     List<Object[]> findStudentsAndTheirProgram();
 }

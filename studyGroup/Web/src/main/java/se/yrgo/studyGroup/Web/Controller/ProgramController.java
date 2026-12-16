@@ -21,7 +21,7 @@ public class ProgramController {
 
     @GetMapping("")
     public String showPrograms(Model model) {
-        model.addAttribute("programs", api.getPrograms());
+        model.addAttribute("programs", api.callPro());
         return "programs";
     }
 

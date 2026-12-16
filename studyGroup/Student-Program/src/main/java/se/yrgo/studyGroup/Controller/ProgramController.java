@@ -2,14 +2,10 @@ package se.yrgo.studyGroup.Controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import se.yrgo.studyGroup.Domain.Program;
-import se.yrgo.studyGroup.Domain.Student;
 import se.yrgo.studyGroup.Dto.ProgramDto;
-import se.yrgo.studyGroup.Repository.ProgramRepository;
-import se.yrgo.studyGroup.Repository.StudentRepository;
+import se.yrgo.studyGroup.Dto.ProgramResponseDto;
 import se.yrgo.studyGroup.Service.ProgramService;
 
 import java.util.List;
@@ -33,7 +29,7 @@ public class ProgramController {
     }
 
     @GetMapping("")
-    public ResponseEntity<List<Program>> showPrograms(){
+    public ResponseEntity<List<ProgramResponseDto>> showPrograms(){
 
         return ResponseEntity.ok(programService.getListOfPrograms());
     }
