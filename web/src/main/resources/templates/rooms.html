@@ -12,13 +12,29 @@
             background-repeat: no-repeat;
             background-attachment: fixed;
             background-size: cover;
-            margin: 0;
-            min-height: 100vh;
-            color: #fff;
-            font-family: system-ui, sans-serif;
+            font-family: 'Pricedown', Impact, sans-serif;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 4px 4px 2px #000000;
         }
-        nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 1.5rem 1rem; }
-        nav a, nav a:visited { color: #fff; font-family: 'Pricedown', Impact, sans-serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; text-transform: uppercase; }
+
+        nav {
+            display: flex;
+            margin: auto;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            width: 30%;
+            padding: 1rem;
+
+        }
+        nav a,
+        nav a:visited {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 2rem;
+        }
         nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
         main { max-width: 52rem; margin: 1rem auto 3rem; padding: 1.5rem; background: rgba(15, 23, 42, .88); border: 1px solid #64748b; border-radius: .75rem; }
         h1 { margin-top: 0; font-weight: 800; }

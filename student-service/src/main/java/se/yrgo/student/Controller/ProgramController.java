@@ -11,6 +11,7 @@ import se.yrgo.student.Dto.ProgramDto;
 import se.yrgo.student.Repository.ProgramRepository;
 import se.yrgo.student.Repository.StudentRepository;
 import se.yrgo.student.Service.ProgramService;
+import se.yrgo.student.Service.StudentService;
 
 import java.util.List;
 
@@ -19,9 +20,10 @@ import java.util.List;
 public class ProgramController {
 
     ProgramService programService;
-
-    public ProgramController(ProgramService programService) {
+    StudentService studentService;
+    public ProgramController(ProgramService programService, StudentService studentService) {
         this.programService = programService;
+        this.studentService = studentService;
     }
 
 
@@ -43,6 +45,11 @@ public class ProgramController {
     @RequestMapping("programs")
     public ResponseEntity<List<Object[]>> getListOfProgramsAndTheirStudents(){
         return ResponseEntity.ok(programService.getListOfProgramsAndTheirStudents());
+    }
+
+    @PostMapping("/{studentId}/program/{programId}")
+    public ResponseEntity<Student> assignProgram(@PathVariable Long studentId, @PathVariable Long programId) {
+        return ResponseEntity.ok(studentService.assignProgram(studentId, programId));
     }
 
 }

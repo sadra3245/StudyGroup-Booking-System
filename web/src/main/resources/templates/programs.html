@@ -16,13 +16,14 @@
             text-shadow: 4px 4px 2px #000000;
 
         }
+
         .navbar {
             display: flex;
             margin: auto;
             justify-content: center;
             align-items: center;
-            gap: 5rem;
-            width: 100%;
+            gap: 3rem;
+            width: 30%;
             padding: 1rem;
 
         }
@@ -30,7 +31,7 @@
         nav a:visited {
             color: #ffffff;
             text-decoration: none;
-            font-size: 5rem;
+            font-size: 2rem;
         }
 
         .program-list{
@@ -44,7 +45,16 @@
             gap: 1rem;
             flex-wrap: wrap;
 
+        }
 
+        .enroll-list {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            width: 100%;
+            padding: 20px 18px;
+            gap: 1rem;
         }
 
 
@@ -58,8 +68,25 @@
     <a th:href="@{/home}">Home</a>
     <a th:href="@{/students}">Students</a>
     <a th:href="@{/programs}">Programs</a>
+    <a th:href="@{/rooms}">Rooms</a>
 </nav>
 
+<div class="enroll-list">
+    <form th:action="@{/programs/enroll}" method="post">
+        <label>Student
+            <select name="studentId" required>
+                <option th:each="s : ${students}" th:value="${s.id}" th:text="${s.name}"></option>
+            </select>
+        </label>
+
+        <label>Class
+            <select name="programId" required>
+                <option th:each="p : ${programs}" th:value="${p.id}" th:text="${p.programName}"></option>
+            </select>
+        </label>
+        <button type="submit">Enlist</button>
+    </form>
+</div>
 <div class="program-list">
 
 <tr th:each="p : ${programs}">

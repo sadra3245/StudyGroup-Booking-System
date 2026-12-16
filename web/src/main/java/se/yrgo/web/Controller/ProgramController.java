@@ -14,7 +14,7 @@ import java.util.List;
 public class ProgramController {
 
     private final Student_ProgramApiClient api;
-
+    
     public ProgramController(Student_ProgramApiClient api) {
         this.api = api;
     }
@@ -22,6 +22,7 @@ public class ProgramController {
     @GetMapping("")
     public String showPrograms(Model model) {
         model.addAttribute("programs", api.getPrograms());
+        model.addAttribute("students", api.getStudents());
         return "programs";
     }
 
@@ -30,4 +31,14 @@ public class ProgramController {
         api.createProgram(new NewProgramRequest(programName));
         return "redirect:/programs";
     }
+
+    @PostMapping("/enroll")
+    public String enrollStudent(@RequestParam Long studentId, @RequestParam Long programId) {
+        api.assignProgram(studentId, programId);
+        return "redirect:/programs";
+    }
+
+
+
 }
+

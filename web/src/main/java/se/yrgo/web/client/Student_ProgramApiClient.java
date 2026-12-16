@@ -22,7 +22,7 @@ public class Student_ProgramApiClient {
         this.restClient = RestClient.create(baseUrl);
     }
 
-    public List<StudentView> call() {
+    public List<StudentView> getStudents() {
         return restClient.get().uri("/students").retrieve().body(new ParameterizedTypeReference<List<StudentView>>() {
         });
 
@@ -48,5 +48,13 @@ public class Student_ProgramApiClient {
                 .retrieve()
                 .toBodilessEntity();
     }
+
+    public void assignProgram(Long studentId, Long programId) {
+        restClient.post()
+                .uri("/students/{studentId}/program/{programId}", studentId, programId)
+                .retrieve()
+                .toBodilessEntity();
+    }
+
 
 }

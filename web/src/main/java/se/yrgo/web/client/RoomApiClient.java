@@ -33,4 +33,6 @@ public class RoomApiClient {
         return restClient.get().uri("/equipment").retrieve()
                 .body(new ParameterizedTypeReference<List<RoomView.NamedItem>>() {});
     }
+
+
 }

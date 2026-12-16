@@ -17,13 +17,14 @@ public class StudentPageController {
 
     private final Student_ProgramApiClient students;
 
+
     public StudentPageController(Student_ProgramApiClient students) {
         this.students = students;
     }
 
     @GetMapping()
     public String showStudents(Model model) {
-        model.addAttribute("students", students.call());
+        model.addAttribute("students", students.getStudents());
         model.addAttribute("genders", List.of("Male", "Female", "NonBinary", "Unspecified"));
         return "students";
     }
@@ -33,4 +34,6 @@ public class StudentPageController {
         students.create(new NewStudentRequest(name, gender));
         return "redirect:/students";
     }
+
+
 }

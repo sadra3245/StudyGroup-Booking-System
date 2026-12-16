@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import se.yrgo.student.Domain.Program;
 import se.yrgo.student.Domain.Student;
 import se.yrgo.student.Dto.StudentDto;
 import se.yrgo.student.Repository.ProgramRepository;
@@ -33,10 +34,9 @@ public class StudentService {
     }
 
 
-    public Student createStudent(@RequestBody StudentDto dto){
-
+    public Student createStudent( StudentDto dto){
         Student student = new Student(dto.name(),dto.gender());
-        log.info("Product Created Successfully");
+        log.info("Student Created Successfully");
         return studentRepository.save(student);
 
     }
@@ -52,4 +52,18 @@ public class StudentService {
         return ResponseEntity.ok(objects);
 
     }
+
+    public Student assignProgram(Long studentId, Long programId) {
+        Student student = studentRepository.findById(studentId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student " + studentId + " finns inte"));
+
+        Program program = programRepository.findById(programId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Program " + programId + " finns inte"));
+
+        student.setProgram(program);
+        return studentRepository.save(student);
+    }
+
+
+
 }

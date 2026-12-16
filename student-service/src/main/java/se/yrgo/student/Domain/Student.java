@@ -1,5 +1,6 @@
 package se.yrgo.student.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,6 +19,7 @@ public class Student {
     private Gender gender;
     @ManyToOne
     @JoinColumn(name = "program_id")
+    @JsonIgnore
     private Program program;
 
     public Student(String name, Gender gender) {
