@@ -33,6 +33,20 @@
             font-size: 5rem;
         }
 
+        .program-list{
+            display: flex;
+            margin: auto;
+            flex-direction: column;
+            align-items: center;
+            font-size: 30px;
+            width: 50%;
+            padding: 20px 18px;
+            gap: 1rem;
+            flex-wrap: wrap;
+
+
+        }
+
 
     </style>
     <meta charset="UTF-8">
@@ -46,13 +60,25 @@
     <a th:href="@{/programs}">Programs</a>
 </nav>
 
+<div class="program-list">
+
 <tr th:each="p : ${programs}">
+
     <td th:text="${p.programName}"></td>
-    <td th:text="${p.studentList}"></td>
+    <td>
+
+    <span th:if="${#lists.isEmpty(p.studentList)}">-</span>
+    <ul th:unless="${#lists.isEmpty(p.studentList)}">
+        <li th:each="s : ${p.studentList}" th:text="${s.name}"></li>
+    </ul>
+    </td>
+
 </tr>
 <tr th:if="${#lists.isEmpty(students)}">
     <td colspan="3">No students found.</td>
 </tr>
+
+</div>
 
 </body>
 </html>
