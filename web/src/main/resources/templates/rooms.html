@@ -60,13 +60,14 @@
     </form>
     <p th:if="${#lists.isEmpty(rooms)}">No rooms match your search.</p>
     <table th:unless="${#lists.isEmpty(rooms)}">
-        <thead><tr><th>Room</th><th>Building</th><th>Seats</th><th>Equipment</th></tr></thead>
+        <thead><tr><th>Room</th><th>Building</th><th>Seats</th><th>Equipment</th><th></th></tr></thead>
         <tbody>
         <tr th:each="room : ${rooms}">
             <td th:text="${room.name}"></td>
             <td th:text="${room.building.name}"></td>
             <td th:text="${room.capacity}"></td>
             <td><span th:each="item, stat : ${room.equipment}" th:text="${item.name + (stat.last ? '' : ', ')}"></span></td>
+            <td><a th:href="@{/bookings(roomId=${room.id})}">Book</a></td>
         </tr>
         </tbody>
     </table>
