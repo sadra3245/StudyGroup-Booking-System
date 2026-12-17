@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<head>
+    <style>
+
+        body {
+            background-image:
+                    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.5)),
+                    url('/DSC00566.JPG');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            font-family: 'Pricedown', Impact, sans-serif;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 4px 4px 2px #000000;
+
+        }
+
+        button {
+            font-family: 'Pricedown', Impact, sans-serif;
+            text-transform: uppercase;
+        }
+
+        .navbar {
+            display: flex;
+            margin: auto;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem 3rem;
+            width: 100%;
+            padding: 1rem;
+        }
+
+        nav a,
+        nav a:visited {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 3rem;
+        }
+
+        .booking-form, .booking-list {
+            display: flex;
+            margin: auto;
+            flex-direction: column;
+            align-items: center;
+            font-size: 24px;
+            width: 70%;
+            padding: 12px;
+        }
+
+        .booking-form form, .booking-list form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 28px;
+        }
+
+        th, td {
+            padding: 6px 18px;
+            text-align: left;
+        }
+
+    </style>
+    <meta charset="UTF-8">
+    <title>Bookings</title>
+</head>
+<body>
+<nav class="navbar">
+    <a th:href="@{/home}">Home</a>
+    <a th:href="@{/students}">Students</a>
+    <a th:href="@{/programs}">Programs</a>
+    <a th:href="@{/rooms}">Rooms</a>
+</nav>
+
+<div class="booking-form">
+    <h1>Bookings</h1>
+    <h2>Book a room</h2>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <form th:action="@{/bookings}" method="post">
+        <label>Student
+            <select name="studentId" required>
+                <option th:each="s : ${students}" th:value="${s.id}" th:text="${s.name}"
+                        th:selected="${s.id == studentId}"></option>
+            </select>
+        </label>
+        <label>Room
+            <select name="roomId" required>
+                <option th:each="r : ${rooms}" th:value="${r.id}" th:text="${r.name}"
+                        th:selected="${r.id == roomId}"></option>
+            </select>
+        </label>
+        <label>Start <input type="datetime-local" name="startTime" required></label>
+        <label>End <input type="datetime-local" name="endTime" required></label>
+        <button type="submit">Book</button>
+    </form>
+    <p th:if="${#lists.isEmpty(rooms)}">No rooms exist yet. Add rooms in room-service first.</p>
+</div>
+
+<div class="booking-list">
+    <h2>Show bookings</h2>
+    <form th:action="@{/bookings}" method="get">
+        <label>For student
+            <select name="studentId">
+                <option th:each="s : ${students}" th:value="${s.id}" th:text="${s.name}"
+                        th:selected="${s.id == studentId}"></option>
+            </select>
+        </label>
+        <button type="submit">Show</button>
+    </form>
+    <form th:action="@{/bookings}" method="get">
+        <label>For room
+            <select name="roomId">
+                <option th:each="r : ${rooms}" th:value="${r.id}" th:text="${r.name}"
+                        th:selected="${r.id == roomId}"></option>
+            </select>
+        </label>
+        <button type="submit">Show</button>
+    </form>
+
+    <h2>Bookings (<span th:text="${#lists.size(bookings)}">0</span>)</h2>
+    <table>
+        <thead>
+        <tr><th>Student</th><th>Room</th><th>Start</th><th>End</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${bookings}">
+            <td th:text="${studentNames[b.studentId]} ?: ${b.studentId}"></td>
+            <td th:text="${roomNames[b.roomId]} ?: ${b.roomId}"></td>
+            <td th:text="${#strings.replace(b.startTime, 'T', ' ')}"></td>
+            <td th:text="${#strings.replace(b.endTime, 'T', ' ')}"></td>
+            <td th:text="${b.status}"></td>
+            <td>
+                <form th:if="${b.status != 'CANCELLED'}" th:action="@{/bookings/{id}/cancel(id=${b.id})}" method="post">
+                    <input type="hidden" name="studentId" th:if="${studentId != null}" th:value="${studentId}">
+                    <input type="hidden" name="roomId" th:if="${studentId == null and roomId != null}" th:value="${roomId}">
+                    <button type="submit">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(bookings)}">
+            <td colspan="6">No bookings to show. Pick a student or a room above.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
