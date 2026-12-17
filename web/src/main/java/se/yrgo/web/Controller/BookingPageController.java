@@ -35,7 +35,7 @@ public class BookingPageController {
     @GetMapping
     public String showBookings(@RequestParam(required = false) Long studentId,
                                @RequestParam(required = false) Long roomId, Model model) {
-        List<StudentView> studentList = students.call();
+        List<StudentView> studentList = students.getStudents();
         List<RoomView> roomList = rooms.getRooms(null, null);
 
         // Booking sparar bara id, sa vi slar upp namnen har
